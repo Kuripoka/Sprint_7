@@ -1,4 +1,8 @@
 RESPONSE_COURIER_CREATE_OK = {"ok": True}
+ERROR_COURIER_DUPLICATE = "Этот логин уже используется. Попробуйте другой."
+ERROR_COURIER_MISSING_FIELDS = "Недостаточно данных для создания учетной записи"
+ERROR_LOGIN_MISSING_FIELDS = "Недостаточно данных для входа"
+ERROR_COURIER_NOT_FOUND = "Учетная запись не найдена"
 
 INVALID_COURIER_DATA = {
     "without_login": {

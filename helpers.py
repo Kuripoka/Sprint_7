@@ -1,6 +1,5 @@
 import random
 import string
-import allure
 
 
 def generate_random_string(length):

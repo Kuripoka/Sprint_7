@@ -13,7 +13,15 @@ def create_and_delete_courier():
     yield {
         'login': courier_data.get('login'),
         'password': courier_data.get('password'),
-        'id': courier_id,
-        'login_response': login_response
+        'id': courier_id
     }
     CourierMethods().delete_courier(courier_id)
+
+@pytest.fixture()
+def auto_cleanup_courier():
+    storage = {}
+    def cleanup(courier_id):
+        storage['id'] = courier_id
+    yield cleanup
+    if storage.get('id'):
+        CourierMethods().delete_courier(storage['id'])

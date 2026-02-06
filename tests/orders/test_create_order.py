@@ -16,5 +16,4 @@ class TestCreateOrder:
         response = OrderMethods().post_order(order_data)
         assert response.status_code == 201 and 'track' in response.json()
         order_id = response.json().get('track')
-        print(f"\nOrder ID: {order_id}")
         OrderMethods().cancel_order(order_id)
